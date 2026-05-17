@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tayyab Noor - DecodeLabs Project 1</title>
+    <style>
+        /* i like simple things */
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eef2f5;
+        }
+        
+        .box {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* top header */
+        .topbar {
+            background: #0f172a;
+            padding: 20px 25px;
+            color: white;
+        }
+        
+        .topbar h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+        
+        .topbar h1 span {
+            color: #3b82f6;
+        }
+        
+        .topbar p {
+            margin: 5px 0 0;
+            font-size: 14px;
+            color: #94a3b8;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #1e293b;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+        
+        /* nav menu - simple */
+        .navmenu {
+            background: #f1f5f9;
+            padding: 12px 25px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .navmenu a {
+            color: #334155;
+            text-decoration: none;
+            margin-right: 25px;
+            font-size: 14px;
+        }
+        
+        .navmenu a:hover {
+            color: #2563eb;
+        }
+        
+        /* content area */
+        .content {
+            padding: 25px;
+        }
+        
+        /* intro box */
+        .intro {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid #ddd;
+        }
+        
+        .intro h2 {
+            margin: 0 0 10px 0;
+            font-size: 24px;
+        }
+        
+        .mybtn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        
+        .mybtn:hover {
+            background: #1d4ed8;
+        }
+        
+        /* stats row */
+        .stats-row {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .stat-item .num {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+        
+        /* projects */
+        .proj-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .proj-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 18px;
+            background: #fafcff;
+        }
+        
+        .proj-card h3 {
+            margin: 0 0 8px 0;
+            font-size: 18px;
+        }
+        
+        .proj-card p {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 10px;
+        }
+        
+        .tech {
+            display: inline-block;
+            background: #e2e8f0;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 11px;
+            margin-right: 5px;
+            margin-top: 5px;
+        }
+        
+        /* features row */
+        .feat-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .feat {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 10px;
+            flex: 1;
+            text-align: center;
+            font-size: 13px;
+        }
+        
+        /* counter thing */
+        .counter-box {
+            background: #f1f5f9;
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .big-num {
+            font-size: 45px;
+            font-weight: bold;
+            color: #2563eb;
+            margin: 10px 0;
+        }
+        
+        .counter-box button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 6px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        
+        .counter-box button:last-child {
+            background: #64748b;
+        }
+        
+        .msg {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #16a34a;
+        }
+        
+        .batch-info {
+            background: #e6f0ff;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 18px;
+            font-size: 12px;
+        }
+        
+        hr {
+            margin: 20px 0;
+            border-color: #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <!-- header with my name -->
+    <div class="topbar">
+        <h1>Tayyab <span>Noor</span></h1>
+        <p>Frontend Trainee - DecodeLabs</p>
+        <div class="badge">⚡ Batch 2026 | Industrial Training Kit</div>
+    </div>
+    
+    <!-- simple nav -->
+    <div class="navmenu">
+        <a href="#">Home</a>
+        <a href="#">Projects</a>
+        <a href="#">Training</a>
+        <a href="#">Profile</a>
+    </div>
+    
+    <div class="content">
+        <!-- intro -->
+        <div class="intro">
+            <h2>Frontend Dev - Project 1</h2>
+            <p>Hey, I'm Tayyab. This is my first project in the Industrial Training program. Learning HTML, CSS and JS by building real stuff.</p>
+            <button class="mybtn" id="helloBtn">👉 Start Project 1</button>
+            
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="num">4</div>
+                    <div>Projects</div>
+                </div>
+                <div class="stat-item">
+                    <div class="num">6</div>
+                    <div>Weeks</div>
+                </div>
+                <div class="stat-item">
+                    <div class="num">2</div>
+                    <div>Badges</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- project cards -->
+        <h3 style="margin: 20px 0 10px 0;">📌 What I'm building</h3>
+        <div class="proj-grid">
+            <div class="proj-card">
+                <h3>📱 Responsive Site</h3>
+                <p>Works on phone, tablet, laptop. Used flexbox and grid.</p>
+                <div><span class="tech">HTML</span><span class="tech">CSS</span><span class="tech">Media Queries</span></div>
+            </div>
+            <div class="proj-card">
+                <h3>🖱️ JS Counter</h3>
+                <p>Interactive button that counts and saves data. Practice tracker.</p>
+                <div><span class="tech">JavaScript</span><span class="tech">localStorage</span></div>
+            </div>
+            <div class="proj-card">
+                <h3>🎨 UI Components</h3>
+                <p>Cards, buttons, nav bar - clean and simple design.</p>
+                <div><span class="tech">CSS</span><span class="tech">Flex</span></div>
+            </div>
+        </div>
+        
+        <!-- training kit features -->
+        <h3 style="margin: 20px 0 10px 0;">🧰 Training Kit Features</h3>
+        <div class="feat-row">
+            <div class="feat">📖 Video Lessons</div>
+            <div class="feat">💻 Live Coding</div>
+            <div class="feat">🏆 Weekly Tasks</div>
+            <div class="feat">🤝 Group Review</div>
+        </div>
+        
+        <!-- counter widget - fully working -->
+        <div class="counter-box">
+            <h3 style="margin: 0 0 5px 0;">My Practice Counter</h3>
+            <p style="font-size: 13px; margin: 0;">How many times I worked on Project 1</p>
+            <div class="big-num" id="countNum">0</div>
+            <button id="addBtn">✅ I practiced today</button>
+            <button id="resetCounter">🔄 Reset</button>
+            <div class="msg" id="statusMsg"></div>
+        </div>
+        
+        <!-- batch info -->
+        <div class="batch-info">
+            <strong>🎓 Batch 2026 | Powered by DecodeLabs</strong><br>
+            <span style="font-size: 13px;">Industrial Training Program - Frontend Development Track</span><br>
+            <span style="font-size: 12px;">Student: Tayyab Noor | Project 1 Status: Active</span>
+        </div>
+    </div>
+    
+    <div class="footer">
+        Tayyab Noor © 2026 | DecodeLabs Industrial Training Kit | Frontend Project 1
+    </div>
+</div>
+
+<script>
+    // simple counter - no fancy stuff, just works
+    let count = localStorage.getItem('practiceCount');
+    
+    if(count === null) {
+        count = 0;
+        localStorage.setItem('practiceCount', count);
+    } else {
+        count = Number(count);
+    }
+    
+    // show the number
+    let countDisplay = document.getElementById('countNum');
+    let msgBox = document.getElementById('statusMsg');
+    
+    countDisplay.innerText = count;
+    
+    // function to update display
+    function updateDisplay() {
+        countDisplay.innerText = count;
+        localStorage.setItem('practiceCount', count);
+    }
+    
+    // show temp message
+    function showTempMsg(text) {
+        msgBox.innerText = text;
+        setTimeout(function() {
+            msgBox.innerText = '';
+        }, 2000);
+    }
+    
+    // buttons
+    let addBtn = document.getElementById('addBtn');
+    let resetBtn = document.getElementById('resetCounter');
+    let hello = document.getElementById('helloBtn');
+    
+    if(addBtn) {
+        addBtn.onclick = function() {
+            count = count + 1;
+            updateDisplay();
+            showTempMsg('✅ Nice! Total practice: ' + count + ' times');
+            console.log('Tayyab practiced, count: ' + count);
+        }
+    }
+    
+    if(resetBtn) {
+        resetBtn.onclick = function() {
+            count = 0;
+            updateDisplay();
+            showTempMsg('⟳ Reset to zero. Fresh start!');
+            console.log('Counter reset');
+        }
+    }
+    
+    if(hello) {
+        hello.onclick = function() {
+            count = count + 1;
+            updateDisplay();
+            alert('Hey Tayyab! Starting Project 1 - Industrial Training Kit Batch 2026');
+            showTempMsg('Started project +1 practice point');
+            console.log('Welcome button clicked');
+        }
+    }
+    
+    // console log for training record
+    console.log('--- Tayyab Noor - Project 1 loaded ---');
+    console.log('Current practice count: ' + count);
+</script>
+
+</body>
+</html>
